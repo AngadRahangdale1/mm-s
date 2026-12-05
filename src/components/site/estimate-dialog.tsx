@@ -5,6 +5,7 @@ import {
   composeEstimate,
   FINISH_LABEL,
   money,
+  PACKAGE_RATE,
   ROOM_LABEL,
   SCOPE_LABEL,
   type EstimateInput,
@@ -19,9 +20,10 @@ type Props = {
 };
 
 const ROOMS: { id: RoomKind; note: string }[] = [
-  { id: "room", note: "One space, composed completely" },
   { id: "apartment", note: "A sequence of rooms in one home" },
-  { id: "house", note: "The whole house, held together" },
+  { id: "duplex", note: "Residence spread across two floors" },
+  { id: "villa", note: "Premium independent residence" },
+  { id: "farmhouse", note: "Spacious residence with surrounding land" },
 ];
 
 const SCOPES: { id: Scope; note: string }[] = [
@@ -30,10 +32,41 @@ const SCOPES: { id: Scope; note: string }[] = [
   { id: "turnkey", note: "Design and the build, through handover" },
 ];
 
-const FINISHES: { id: Finish; image: string; note: string }[] = [
-  { id: "linen", image: "/media/window-seat.jpg", note: "Oak, plaster, oatmeal cloth" },
-  { id: "walnut", image: "/media/walnut-stone.jpg", note: "Vertical grain and limestone" },
-  { id: "timber", image: "/media/evening-room.jpg", note: "Deeper wood, warm light" },
+const PACKAGES: {
+  id: Finish;
+  image: string;
+  tagline: string;
+  note: string;
+  barWidth: string;
+}[] = [
+  {
+    id: "luxe",
+    image: "/media/evening-room.jpg",
+    tagline: "Bespoke Without Compromise",
+    note: "Exclusive materials + Sophisticated craftsmanship",
+    barWidth: "100%",
+  },
+  {
+    id: "premium",
+    image: "/media/walnut-stone.jpg",
+    tagline: "Elevated Everyday Living",
+    note: "Premium materials + Thoughtful craftsmanship",
+    barWidth: "60%",
+  },
+  {
+    id: "standard",
+    image: "/media/kitchen.jpg",
+    tagline: "Style Meets Functionality",
+    note: "Durable materials + Standard craftsmanship",
+    barWidth: "40%",
+  },
+  {
+    id: "basic",
+    image: "/media/window-seat.jpg",
+    tagline: "Beautiful Living, Simplified",
+    note: "Essential materials + Standard craftsmanship",
+    barWidth: "24%",
+  },
 ];
 
 export function EstimateDialog({ open, onOpenChange }: Props) {
@@ -105,10 +138,9 @@ export function EstimateDialog({ open, onOpenChange }: Props) {
           email,
           room_type: ROOM_LABEL[room],
           project_scope: SCOPE_LABEL[scope],
-          selected_finish: FINISH_LABEL[finish],
+          selected_package: FINISH_LABEL[finish],
           area_sq_ft: `${area.toLocaleString()} sq ft`,
           estimated_cost: `${money(result.low)} – ${money(result.high)}`,
-          estimated_timeline: result.weeks,
           from_name: "Mishaye Studio Cost Estimator",
           subject: `New Project Estimate Inquiry from ${name} - MISHAYE STUDIO`,
         }),
@@ -142,7 +174,7 @@ export function EstimateDialog({ open, onOpenChange }: Props) {
                 </Dialog.Title>
                 <Dialog.Description className="mt-6 max-w-md text-ink-soft">
                   {SCOPE_LABEL[scope]} for {ROOM_LABEL[room].toLowerCase()}, {area.toLocaleString()}{" "}
-                  sq ft, {FINISH_LABEL[finish].toLowerCase()}. A composed range of {money(result.low)} –{" "}
+                  sq ft, {FINISH_LABEL[finish]} package. A composed range of {money(result.low)} –{" "}
                   {money(result.high)}.
                 </Dialog.Description>
                 <button
@@ -231,28 +263,68 @@ export function EstimateDialog({ open, onOpenChange }: Props) {
 
                 {step === 3 && !ready && (
                   <Step
-                    title="Which material register?"
-                    description="The palette changes the range, not the care."
+                    title="Which package to register?"
+                    description="Four distinctive experiences. One commitment to exceptional design."
                   >
-                    <div className="mt-8 grid gap-4">
-                      {FINISHES.map((item) => (
+                    <div className="mt-8 grid gap-2">
+                      {PACKAGES.map((item) => (
                         <button
                           key={item.id}
                           type="button"
                           onClick={() => setFinish(item.id)}
-                          className="flex items-center gap-4 border-b border-line py-4 text-left"
+                          className="flex items-center justify-between gap-4 border-b border-line py-4 text-left"
                         >
-                          <img
-                            src={item.image}
-                            alt=""
-                            className="size-16 object-cover md:size-20"
-                          />
-                          <span>
-                            <span className="block text-xl">{FINISH_LABEL[item.id]}</span>
-                            <span className="mt-1 block text-sm text-muted">{item.note}</span>
+                          <div className="flex items-center gap-4">
+                            <img
+                              src={item.image}
+                              alt=""
+                              className="size-16 shrink-0 object-cover md:size-20"
+                            />
+                            <span>
+                              <span className="block text-xl uppercase tracking-wide">{FINISH_LABEL[item.id]}</span>
+                              <span className="mt-0.5 block text-sm text-ink-soft">{item.tagline}</span>
+                              <span className="mt-0.5 block text-xs text-muted">{item.note}</span>
+                            </span>
+                          </div>
+                          <span className="hidden shrink-0 text-right text-xs text-muted tabular-nums sm:block">
+                            {PACKAGE_RATE[item.id].label}
                           </span>
                         </button>
                       ))}
+                    </div>
+
+                    <div className="mt-8 rounded-2xl bg-obsidian p-5 text-cream sm:p-6">
+                      <p className="eyebrow text-stone/75">Pricing details · {area.toLocaleString()} sq ft</p>
+                      <div className="mt-4 space-y-4">
+                        {PACKAGES.map((pkg) => {
+                          const preview = composeEstimate({
+                            room: room ?? "apartment",
+                            scope: scope ?? "turnkey",
+                            finish: pkg.id,
+                            area,
+                          });
+                          return (
+                            <div key={pkg.id}>
+                              <div className="flex items-baseline justify-between text-sm">
+                                <span>{FINISH_LABEL[pkg.id]}</span>
+                                <span className="tabular-nums text-cream/90">
+                                  {money(preview.low)} – {money(preview.high)}
+                                </span>
+                              </div>
+                              <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-cream/10">
+                                <div
+                                  className="h-full rounded-full bg-stone/80"
+                                  style={{ width: pkg.barWidth }}
+                                />
+                              </div>
+                              <p className="mt-1 text-xs text-stone/70">{PACKAGE_RATE[pkg.id].label}</p>
+                            </div>
+                          );
+                        })}
+                      </div>
+                      <p className="mt-5 border-t border-cream/10 pt-3 text-xs text-stone/75">
+                        Note — For more details, we will share the Package PDF.
+                      </p>
                     </div>
                   </Step>
                 )}
@@ -269,7 +341,6 @@ export function EstimateDialog({ open, onOpenChange }: Props) {
                       <span className="text-muted"> – </span>
                       {money(result.high)}
                     </p>
-                    <p className="mt-3 text-ink-soft">{result.weeks} from a signed start.</p>
                     <ul className="mt-8 space-y-2 text-ink-soft">
                       {result.includes.map((item) => (
                         <li key={item}>{item}</li>
@@ -277,7 +348,7 @@ export function EstimateDialog({ open, onOpenChange }: Props) {
                     </ul>
                     <p className="mt-6 max-w-md text-sm text-muted">
                       A starting composition, not a contract. Site, structure, and what we find in
-                      the walls still move the figure.
+                      the walls still move the figure. For more details, we will share the Package PDF.
                     </p>
                     <form onSubmit={send} className="mt-10 grid max-w-md gap-2">
                       <label>

@@ -14,34 +14,35 @@
   --color-walnut: #6e4b32;
   --color-stone: #d8cfc3;
   --color-travertine: #ddd9ce;
+  --color-obsidian: #1d1d1d;
 
   --radius-pill: 999px;
 }
 
 @utility wordmark {
   font-size: clamp(4.25rem, 12vw, 8.75rem);
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: -0.045em;
   line-height: 0.86;
 }
 
 @utility display {
   font-size: clamp(2.75rem, 6vw, 5.25rem);
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: -0.035em;
   line-height: 0.96;
 }
 
 @utility chapter {
   font-size: clamp(2rem, 4vw, 3.25rem);
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: -0.03em;
   line-height: 1.05;
 }
 
 @utility eyebrow {
   font-size: 0.75rem;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0.18em;
   line-height: 1.4;
   text-transform: uppercase;
