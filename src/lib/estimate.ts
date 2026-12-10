@@ -16,10 +16,11 @@ export const PACKAGE_RATE: Record<Finish, { low: number; high: number; label: st
   basic: { low: 800, high: 1200, label: "₹800–1,200 / sq. ft." },
 };
 
-const SCOPE_FACTOR: Record<Scope, number> = {
-  design: 0.16,
-  interior: 0.55,
-  turnkey: 1,
+export const DESIGN_RATE = { low: 40, high: 60, label: "₹40 - ₹60 / sq.ft" };
+
+export const CONSULTING_RATE: Record<"premium" | "standard", { low: number; high: number; label: string }> = {
+  premium: { low: 90, high: 120, label: "₹90 - ₹120 / sq.ft" },
+  standard: { low: 70, high: 90, label: "₹70 - ₹90 / sq.ft" },
 };
 
 const ROOM_FACTOR: Record<RoomKind, number> = {
@@ -50,35 +51,30 @@ export const FINISH_LABEL: Record<Finish, string> = {
 };
 
 export function composeEstimate(input: EstimateInput) {
-  const pkg = PACKAGE_RATE[input.finish];
-  const scale = input.area * ROOM_FACTOR[input.room] * SCOPE_FACTOR[input.scope];
-  const low = Math.round((pkg.low * scale) / 10000) * 10000;
-  const high = Math.round((pkg.high * scale) / 10000) * 10000;
+  const factor = ROOM_FACTOR[input.room];
+  let rate: { low: number; high: number };
+
+  if (input.scope === "design") {
+    rate = DESIGN_RATE;
+  } else if (input.scope === "interior") {
+    const tier = input.finish === "premium" || input.finish === "luxe" ? "premium" : "standard";
+    rate = CONSULTING_RATE[tier];
+  } else {
+    rate = PACKAGE_RATE[input.finish];
+  }
+
+  const rawLow = rate.low * input.area * factor;
+  const rawHigh = rate.high * input.area * factor;
+  const step = rawLow >= 100000 ? 10000 : 1000;
+
+  const low = Math.round(rawLow / step) * step;
+  const high = Math.round(rawHigh / step) * step;
 
   return {
     low,
     high,
-    includes: INCLUDES[input.scope],
   };
 }
-
-const INCLUDES: Record<Scope, string[]> = {
-  design: [
-    "Measured plan and a room-by-room layout",
-    "Material and finish schedule",
-    "Lighting plan and a furniture direction",
-  ],
-  interior: [
-    "Everything in design direction",
-    "Specification, samples, and procurement guidance",
-    "Styling and a punch list before you move in",
-  ],
-  turnkey: [
-    "Design, specification, and the build",
-    "Trades, timing, and a single budget",
-    "Handover of a room that is ready to live in",
-  ],
-};
 
 export function money(value: number) {
   if (value >= 100000) {

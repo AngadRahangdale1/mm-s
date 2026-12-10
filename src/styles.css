@@ -3,6 +3,7 @@
 @theme {
   --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-lato: "Lato", ui-sans-serif, system-ui, sans-serif;
 
   --color-ink: #1c1814;
   --color-ink-soft: #3f372f;

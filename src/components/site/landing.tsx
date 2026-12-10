@@ -8,8 +8,33 @@ const NAV = [
   { href: "#values", label: "Core Values" },
   { href: "#process", label: "Process" },
   { href: "#work", label: "Work" },
+  { href: "#testimonials", label: "Testimonials" },
   { href: "#studio", label: "Studio & Team" },
   { href: "#contact", label: "Contact" },
+];
+
+const TESTIMONIALS = [
+  {
+    index: "01",
+    quote:
+      "Every room feels calm from the moment morning light enters. Monalisa and Shazaib held the entire renovation with complete transparency — no surprises, only thoughtful detail.",
+    author: "Ananya & Kabir Mehta",
+    project: "Villa · DLF Phase V, Gurugram",
+  },
+  {
+    index: "02",
+    quote:
+      "They listened to how our family actually lives instead of forcing a template. From custom walnut joinery to the final styling, the handover felt completely effortless.",
+    author: "Rohan Kapoor",
+    project: "Apartment · Vasant Vihar, New Delhi",
+  },
+  {
+    index: "03",
+    quote:
+      "Rare to find a studio where creative sensitivity and on-site technical execution live under one roof. Every corner was finished beyond what we imagined.",
+    author: "Meera & Siddharth Malhotra",
+    project: "Duplex · Greater Kailash, New Delhi",
+  },
 ];
 
 const CORE_VALUES = [
@@ -362,7 +387,7 @@ export function Landing() {
                 alt="Mishaye Studio"
                 width={1038}
                 height={402}
-                className="mx-auto h-auto w-60 sm:w-76 md:w-96"
+                className="mx-auto h-auto w-48 sm:w-56 md:w-72"
               />
             </h1>
             <p className="mt-7 max-w-md text-lg font-normal text-cream/90">
@@ -438,7 +463,7 @@ export function Landing() {
                 <Reveal key={val.index}>
                   <div className="flex h-full flex-col justify-between rounded-2xl border border-walnut/40 bg-obsidian/70 p-8 transition-colors hover:border-walnut">
                     <div>
-                      <p className="eyebrow text-stone/70">№ {val.index}</p>
+                      <p className="eyebrow text-stone/70">{val.index}</p>
                       <h3 className="mt-4 text-xl font-normal uppercase tracking-tight text-cream">
                         {val.title}
                       </h3>
@@ -497,7 +522,7 @@ export function Landing() {
                 <img src={project.image} alt={project.alt} className="aspect-[16/10] w-full object-cover" />
                 <div className="mt-4 flex items-baseline justify-between gap-4">
                   <div>
-                    <p className="eyebrow text-muted">№ {project.index}</p>
+                    <p className="eyebrow text-muted">{project.index}</p>
                     <h3 className="mt-1 text-2xl font-normal tracking-tight">{project.title}</h3>
                   </div>
                   <p className="text-right text-sm text-muted">
@@ -507,6 +532,36 @@ export function Landing() {
                 </div>
               </article>
             ))}
+          </div>
+        </section>
+
+        <section id="testimonials" className="scroll-mt-20 border-t border-line bg-paper py-24 md:py-32">
+          <div className="mx-auto max-w-6xl px-6 md:px-8">
+            <Reveal>
+              <p className="eyebrow text-muted">Client voices</p>
+              <h2 className="chapter mt-4 max-w-2xl">Testimonials</h2>
+              <p className="mt-4 max-w-xl text-ink-soft">
+                Words from the homes we have shaped across Delhi NCR.
+              </p>
+            </Reveal>
+            <div className="mt-16 grid gap-6 md:mt-20 md:grid-cols-3">
+              {TESTIMONIALS.map((item) => (
+                <Reveal key={item.index}>
+                  <figure className="flex h-full flex-col justify-between rounded-2xl border border-line bg-cream/70 p-8">
+                    <div>
+                      <p className="eyebrow text-muted">{item.index}</p>
+                      <blockquote className="mt-5 font-serif text-xl leading-relaxed text-ink">
+                        “{item.quote}”
+                      </blockquote>
+                    </div>
+                    <figcaption className="mt-8 border-t border-line pt-4">
+                      <p className="text-sm text-ink">{item.author}</p>
+                      <p className="mt-1 text-xs text-muted">{item.project}</p>
+                    </figcaption>
+                  </figure>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -661,13 +716,12 @@ export function Landing() {
                   <p className="eyebrow text-cream/60">Let’s talk</p>
                   <div className="mt-1 flex flex-col gap-1 text-base">
                     <a href="tel:+918130086446" className="hover:underline">+91 8130086446</a>
-                    <a href="tel:+918826981268" className="hover:underline">+91 8826981268</a>
                   </div>
                 </div>
                 <div>
                   <p className="eyebrow text-cream/60">Write to us</p>
                   <p className="mt-1 text-base">
-                    <a href="mailto:ms@mishayestudio.com" className="hover:underline">ms@mishayestudio.com</a>
+                    <a href="mailto:hello@mishayestudio.com" className="hover:underline">hello@mishayestudio.com</a>
                   </p>
                 </div>
                 <div>
@@ -767,12 +821,11 @@ export function Landing() {
                   />
                 </label>
                 <label>
-                  <span className="sr-only">What does your dream home look like?</span>
+                  <span className="sr-only">What does your dream home look like? (optional)</span>
                   <textarea
                     name="note"
-                    required
                     rows={4}
-                    placeholder="What does your dream home look like?"
+                    placeholder="What does your dream home look like? (optional)"
                     className="w-full resize-none rounded-2xl border border-cream/25 bg-ink/55 px-5 py-4 text-sm text-cream placeholder:text-cream/60"
                   />
                 </label>
@@ -820,16 +873,13 @@ export function Landing() {
                 <a href="tel:+918130086446" className="hover:text-ink hover:underline">
                   +91 8130086446
                 </a>
-                <a href="tel:+918826981268" className="hover:text-ink hover:underline">
-                  +91 8826981268
-                </a>
               </div>
             </div>
             <div>
               <p className="eyebrow text-muted">Email & Web</p>
               <div className="mt-3 flex flex-col gap-1 text-sm text-ink-soft">
-                <a href="mailto:ms@mishayestudio.com" className="hover:text-ink hover:underline">
-                  ms@mishayestudio.com
+                <a href="mailto:hello@mishayestudio.com" className="hover:text-ink hover:underline">
+                  hello@mishayestudio.com
                 </a>
                 <a
                   href="https://www.mishayestudio.com"
