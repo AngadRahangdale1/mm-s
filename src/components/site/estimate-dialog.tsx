@@ -453,10 +453,10 @@ export function EstimateDialog({ open, onOpenChange }: Props) {
                       {SCOPE_LABEL[scope]} · {ROOM_LABEL[room]} · {packageSummaryLabel} ·{" "}
                       {area.toLocaleString()} sq ft
                     </Dialog.Description>
-                    <p className="display mt-8 tabular-nums">
-                      {money(result.low)}
+                    <p className="price-range mt-8 tabular-nums">
+                      <span className="whitespace-nowrap">{money(result.low)}</span>
                       <span className="text-muted"> – </span>
-                      {money(result.high)}
+                      <span className="whitespace-nowrap">{money(result.high)}</span>
                     </p>
                     <form onSubmit={send} className="mt-10 grid max-w-md gap-2">
                       <label>

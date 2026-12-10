@@ -78,7 +78,7 @@ export function composeEstimate(input: EstimateInput) {
 
 export function money(value: number) {
   if (value >= 100000) {
-    return `₹${(value / 100000).toFixed(2)} L`;
+    return `₹${(value / 100000).toFixed(2)}\u00A0L`;
   }
   return new Intl.NumberFormat("en-IN", {
     style: "currency",

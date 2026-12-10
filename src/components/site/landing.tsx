@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Menu, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Menu, Star, X } from "lucide-react";
 import { EstimateDialog } from "@/components/site/estimate-dialog";
 import { ProcessWheel } from "@/components/site/process-wheel";
 
@@ -538,19 +538,67 @@ export function Landing() {
         <section id="testimonials" className="scroll-mt-20 border-t border-line bg-paper py-24 md:py-32">
           <div className="mx-auto max-w-6xl px-6 md:px-8">
             <Reveal>
-              <p className="eyebrow text-muted">Client voices</p>
-              <h2 className="chapter mt-4 max-w-2xl">Testimonials</h2>
-              <p className="mt-4 max-w-xl text-ink-soft">
-                Words from the homes we have shaped across Delhi NCR.
-              </p>
+              <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <p className="eyebrow text-muted">Client voices</p>
+                  <h2 className="chapter mt-4 max-w-2xl">Testimonials</h2>
+                  <p className="mt-4 max-w-xl text-ink-soft">
+                    Words from the homes we have shaped across Delhi NCR.
+                  </p>
+                </div>
+                <div className="inline-flex w-fit items-center gap-3 rounded-full border border-line bg-cream/75 px-5 py-2.5">
+                  <span className="text-sm tabular-nums text-ink">5.0</span>
+                  <span className="flex items-center gap-1" aria-label="5 out of 5 stars">
+                    {Array.from({ length: 5 }).map((_, starIndex) => (
+                      <Star key={starIndex} className="size-3.5 fill-walnut text-walnut" aria-hidden />
+                    ))}
+                  </span>
+                  <span className="h-3.5 w-px bg-line" aria-hidden />
+                  <span className="text-xs uppercase tracking-wider text-muted">Google Reviews</span>
+                </div>
+              </div>
             </Reveal>
-            <div className="mt-16 grid gap-6 md:mt-20 md:grid-cols-3">
+
+            <Reveal className="mt-12 md:mt-16">
+              <figure className="rounded-2xl border border-line bg-cream/85 p-8 sm:p-10">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-6">
+                  <div className="flex items-center gap-4">
+                    <span className="grid size-12 shrink-0 place-items-center rounded-full border border-line bg-paper text-sm tracking-wider text-ink">
+                      PM
+                    </span>
+                    <div>
+                      <p className="text-base text-ink">Priya Mishra</p>
+                      <p className="mt-0.5 text-xs text-muted">Verified Google Review · 5 months ago</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1.5" aria-label="5 out of 5 stars">
+                    {Array.from({ length: 5 }).map((_, starIndex) => (
+                      <Star key={starIndex} className="size-4 fill-walnut text-walnut" aria-hidden />
+                    ))}
+                  </div>
+                </div>
+                <blockquote className="mt-6 max-w-4xl text-lg leading-relaxed font-normal text-ink sm:text-xl">
+                  “I had an amazing experience with Mishaye Studio. The interior design they
+                  provided completely transformed my space, and I couldn’t be happier. Highly
+                  recommended!”
+                </blockquote>
+              </figure>
+            </Reveal>
+
+            <div className="mt-6 grid gap-6 md:grid-cols-3">
               {TESTIMONIALS.map((item) => (
                 <Reveal key={item.index}>
                   <figure className="flex h-full flex-col justify-between rounded-2xl border border-line bg-cream/70 p-8">
                     <div>
-                      <p className="eyebrow text-muted">{item.index}</p>
-                      <blockquote className="mt-5 font-serif text-xl leading-relaxed text-ink">
+                      <div className="flex items-center justify-between gap-4">
+                        <p className="eyebrow text-muted">{item.index}</p>
+                        <span className="flex items-center gap-1" aria-label="5 out of 5 stars">
+                          {Array.from({ length: 5 }).map((_, starIndex) => (
+                            <Star key={starIndex} className="size-3 fill-walnut text-walnut" aria-hidden />
+                          ))}
+                        </span>
+                      </div>
+                      <blockquote className="mt-5 text-base leading-relaxed font-normal text-ink-soft sm:text-lg">
                         “{item.quote}”
                       </blockquote>
                     </div>

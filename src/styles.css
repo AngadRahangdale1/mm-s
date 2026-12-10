@@ -34,6 +34,14 @@
   line-height: 0.96;
 }
 
+@utility price-range {
+  font-size: clamp(1.45rem, 4.4vw, 3.5rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
 @utility chapter {
   font-size: clamp(2rem, 4vw, 3.25rem);
   font-weight: 400;
