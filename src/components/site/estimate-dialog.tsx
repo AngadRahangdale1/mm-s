@@ -163,7 +163,7 @@ export function EstimateDialog({ open, onOpenChange }: Props) {
   const result = ready ? composeEstimate({ room, scope, finish, area } satisfies EstimateInput) : null;
 
   const packageSummaryLabel =
-    scope === "design" ? "Space Planning" : finish ? FINISH_LABEL[finish] : "";
+    scope === "design" ? null : finish ? FINISH_LABEL[finish] : null;
 
   async function send(event: React.FormEvent) {
     event.preventDefault();
@@ -174,7 +174,7 @@ export function EstimateDialog({ open, onOpenChange }: Props) {
       location,
       room,
       scope,
-      finish: packageSummaryLabel,
+      finish: packageSummaryLabel ?? SCOPE_LABEL[scope],
       area,
       low: result.low,
       high: result.high,
@@ -205,7 +205,7 @@ export function EstimateDialog({ open, onOpenChange }: Props) {
           location,
           room_type: ROOM_LABEL[room],
           project_scope: SCOPE_LABEL[scope],
-          selected_package: packageSummaryLabel,
+          selected_package: packageSummaryLabel ?? SCOPE_LABEL[scope],
           area_sq_ft: `${area.toLocaleString()} sq ft`,
           estimated_cost: `${money(result.low)} – ${money(result.high)}`,
           from_name: "Mishaye Studio Cost Estimator",
@@ -253,8 +253,8 @@ export function EstimateDialog({ open, onOpenChange }: Props) {
                 </Dialog.Title>
                 <Dialog.Description className="mt-6 max-w-md text-ink-soft">
                   {SCOPE_LABEL[scope]} for {ROOM_LABEL[room].toLowerCase()}, {area.toLocaleString()}{" "}
-                  sq ft, {packageSummaryLabel}. A composed range of {money(result.low)} –{" "}
-                  {money(result.high)}.
+                  sq ft{packageSummaryLabel ? `, ${packageSummaryLabel}` : ""}. A composed range of{" "}
+                  {money(result.low)} – {money(result.high)}.
                 </Dialog.Description>
                 <button
                   type="button"
@@ -345,8 +345,8 @@ export function EstimateDialog({ open, onOpenChange }: Props) {
                     <Dialog.Title className="chapter mt-6 max-w-2xl">
                       Bridging creative vision with technical precision
                     </Dialog.Title>
-                    <Dialog.Description className="mt-2 text-lg text-ink-soft">
-                      Space Planning
+                    <Dialog.Description className="sr-only">
+                      Design direction deliverables and pricing rate
                     </Dialog.Description>
                     <button
                       type="button"
@@ -373,8 +373,8 @@ export function EstimateDialog({ open, onOpenChange }: Props) {
                     <Dialog.Title className="chapter mt-6 max-w-2xl">
                       Bridging creative vision with technical precision
                     </Dialog.Title>
-                    <Dialog.Description className="mt-2 text-lg text-ink-soft">
-                      Space Planning
+                    <Dialog.Description className="sr-only">
+                      Full interior consulting packages and pricing rates
                     </Dialog.Description>
                     <div className="mt-8 grid gap-6">
                       {CONSULTING_PACKAGES.map((pkg) => (
@@ -450,8 +450,9 @@ export function EstimateDialog({ open, onOpenChange }: Props) {
                   <div>
                     <Dialog.Title className="chapter mt-6">A composed range</Dialog.Title>
                     <Dialog.Description className="mt-4 max-w-md text-ink-soft">
-                      {SCOPE_LABEL[scope]} · {ROOM_LABEL[room]} · {packageSummaryLabel} ·{" "}
-                      {area.toLocaleString()} sq ft
+                      {[SCOPE_LABEL[scope], ROOM_LABEL[room], packageSummaryLabel, `${area.toLocaleString()} sq ft`]
+                        .filter(Boolean)
+                        .join(" · ")}
                     </Dialog.Description>
                     <p className="price-range mt-8 tabular-nums">
                       <span className="whitespace-nowrap">{money(result.low)}</span>
