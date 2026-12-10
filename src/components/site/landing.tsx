@@ -962,6 +962,26 @@ export function Landing() {
       </footer>
 
       <EstimateDialog open={estimate} onOpenChange={setEstimate} />
+
+      {phase === "done" && !menu && !estimate && (
+        <a
+          href="https://wa.me/918130086446?text=Hello%20Mishaye%20Studio%2C%20I%27d%20like%20to%20discuss%20an%20interior%20project."
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Chat on WhatsApp Business"
+          title="Chat with Mishaye Studio on WhatsApp"
+          className="fixed bottom-5 right-5 z-40 grid size-12 place-items-center rounded-full border border-stone/35 bg-ink text-cream shadow-lg transition-transform duration-200 hover:scale-105"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            className="size-5"
+            aria-hidden="true"
+          >
+            <path d="M12.04 2C6.51 2 2 6.48 2 12c0 1.94.55 3.79 1.59 5.39L2.5 22l4.74-1.24A10.03 10.03 0 0 0 12.04 22c5.52 0 10-4.48 10-10S17.56 2 12.04 2Zm5.84 14.12c-.25.7-1.45 1.33-2 1.41-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.03-2.48c.27-.3.59-.38.79-.38.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.17 1.38 2.48 1.53.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.41-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.07.13.07.73-.18 1.43Z" />
+          </svg>
+        </a>
+      )}
     </div>
   );
 }
